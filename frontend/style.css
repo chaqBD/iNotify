@@ -1,0 +1,108 @@
+:root {
+  --ink: #1a1a1a;
+  --muted: #666;
+  --border: #e3e3e3;
+  --accent: #2563eb;
+  --bg: #fafafa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  padding: 0 16px 64px;
+}
+
+.wrap { max-width: 720px; margin: 0 auto; }
+
+header { padding: 40px 0 16px; }
+h1 { margin: 0; font-size: 28px; }
+.sub { color: var(--muted); margin-top: 4px; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.card h2 { margin-top: 0; font-size: 18px; }
+
+label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.label-like { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+
+.hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+
+input[type="text"], input[type="email"], textarea, select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea { resize: vertical; }
+
+.row { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+.col { flex: 1; min-width: 200px; }
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.checkbox input { width: auto; margin: 0; }
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+button:hover { opacity: 0.9; }
+
+.status { margin-left: 10px; font-size: 13px; color: var(--muted); }
+
+.items { list-style: none; padding: 0; margin: 16px 0 0; }
+.item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.item a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.item a:hover { color: var(--accent); }
+.item .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.item .reason { color: #444; font-size: 13px; margin-top: 6px; }
+.item .score { color: var(--accent); font-weight: 600; }
+.item .fb { margin-top: 8px; }
+.item .fb button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 4px 10px;
+  font-size: 12px;
+  margin-right: 6px;
+}
+.item .fb button.active { border-color: var(--accent); color: var(--accent); }

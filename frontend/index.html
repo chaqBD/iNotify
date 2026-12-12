@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iNotify — Research Alerts</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>iNotify</h1>
+      <p class="sub">Get alerted when new papers match your research domain.</p>
+    </header>
+
+    <section class="card">
+      <h2>Set up your alert</h2>
+      <form id="subscribe-form">
+        <label>Your email
+          <input type="email" id="email" required placeholder="you@university.ac.uk" />
+        </label>
+
+        <label>Research domain
+          <textarea id="domain" rows="2" required
+            placeholder="e.g. Explainable AI (XAI) and its effect on managerial trust in retail supply chains"></textarea>
+        </label>
+
+        <label>Keywords <span class="hint">(comma-separated)</span>
+          <input type="text" id="keywords" placeholder="explainable AI, XAI, managerial trust, retail supply chain" />
+        </label>
+
+        <label>Exclude terms <span class="hint">(optional, comma-separated)</span>
+          <input type="text" id="exclude" placeholder="e.g. autonomous vehicles" />
+        </label>
+
+        <label>Seed papers <span class="hint">(optional — DOIs or titles, one per line, improves matching a lot)</span>
+          <textarea id="seeds" rows="3" placeholder="10.1016/j.jom.2023.01.002&#10;Trust and explainability in algorithmic decision-making"></textarea>
+        </label>
+
+        <div class="row">
+          <div class="col">
+            <span class="label-like">Sources</span>
+            <label class="checkbox"><input type="checkbox" value="openalex" checked /> OpenAlex (broad scholarly index)</label>
+            <label class="checkbox"><input type="checkbox" value="crossref" checked /> Crossref (journal DOIs)</label>
+            <label class="checkbox"><input type="checkbox" value="arxiv" checked /> arXiv (preprints)</label>
+          </div>
+          <div class="col">
+            <label>Frequency
+              <select id="frequency">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit">Save alert</button>
+        <span id="subscribe-status" class="status"></span>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Your digest</h2>
+      <div class="row">
+        <input type="email" id="lookup-email" placeholder="you@university.ac.uk" />
+        <button id="lookup-btn" type="button">Load</button>
+        <button id="run-now-btn" type="button" class="secondary">Run now</button>
+        <span id="run-status" class="status"></span>
+      </div>
+      <ul id="items-list" class="items"></ul>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

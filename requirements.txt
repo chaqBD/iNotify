@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+APScheduler
+requests
+feedparser
+scikit-learn
+numpy
+anthropic
+python-dotenv
+pydantic[email]
