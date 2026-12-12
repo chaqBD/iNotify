@@ -7,7 +7,7 @@ from . import db
 from .runner import run_for_user
 
 logger = logging.getLogger("inotify.scheduler")
-scheduler = BackgroundScheduler()
+scheduler = BackgroundScheduler(timezone="UTC")
 
 
 def _job_id(user_id: int) -> str:

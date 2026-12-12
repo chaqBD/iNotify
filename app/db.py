@@ -1,9 +1,10 @@
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "inotify.db"
+DB_PATH = Path(os.environ.get("DB_PATH", str(Path(__file__).resolve().parent.parent / "inotify.db")))
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
