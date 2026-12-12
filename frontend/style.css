@@ -1,36 +1,75 @@
+/* Single committed visual world: olive/army green editorial look, no dark-mode variant. */
 :root {
-  --ink: #1a1a1a;
-  --muted: #666;
-  --border: #e3e3e3;
-  --accent: #2563eb;
-  --bg: #fafafa;
+  --ink: #2a2e20;
+  --muted: #5b6152;
+  --border: #e3ddc9;
+  --card: rgba(250, 248, 243, 0.95);
+  --cream: #f3efe3;
+  --accent: #c2713f;       /* terracotta: primary actions */
+  --accent-dark: #a65c30;
+  --accent-2: #2f6354;     /* deep teal: links, scores, quiet accents */
+  --green-deep: #2e3a22;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
 
+html, body { color-scheme: light; }
+
 body {
-  font-family: -apple-system, "Segoe UI", Arial, sans-serif;
-  background: var(--bg);
+  font-family: var(--font-body);
   color: var(--ink);
   margin: 0;
   padding: 0 16px 64px;
+  background-color: var(--green-deep);
+  background-image: url("/static/hero-bg.svg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 .wrap { max-width: 720px; margin: 0 auto; }
 
-header { padding: 40px 0 16px; }
-h1 { margin: 0; font-size: 28px; }
-.sub { color: var(--muted); margin-top: 4px; }
+header { padding: 48px 0 20px; }
 
-.card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 24px;
-  margin-bottom: 24px;
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 40px;
+  color: var(--cream);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  text-wrap: balance;
 }
 
-.card h2 { margin-top: 0; font-size: 18px; }
+.sub {
+  color: var(--cream);
+  opacity: 0.92;
+  margin-top: 8px;
+  font-size: 16px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+  max-width: 48ch;
+}
+
+.card {
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(30, 38, 20, 0.25);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--green-deep);
+}
 
 label {
   display: block;
@@ -51,6 +90,13 @@ input[type="text"], input[type="email"], textarea, select {
   border-radius: 6px;
   font-size: 14px;
   font-family: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 1px;
 }
 
 textarea { resize: vertical; }
@@ -77,12 +123,14 @@ button {
   font-weight: 600;
   cursor: pointer;
 }
+button:hover { background: var(--accent-dark); }
 button.secondary {
   background: #fff;
-  color: var(--accent);
+  color: var(--accent-dark);
   border: 1px solid var(--accent);
 }
-button:hover { opacity: 0.9; }
+button.secondary:hover { background: var(--cream); }
+button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
 .status { margin-left: 10px; font-size: 13px; color: var(--muted); }
 
@@ -91,11 +139,11 @@ button:hover { opacity: 0.9; }
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
 }
-.item a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
-.item a:hover { color: var(--accent); }
+.item a { color: var(--green-deep); text-decoration: none; font-weight: 600; font-size: 15px; }
+.item a:hover { color: var(--accent-2); }
 .item .meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .item .reason { color: #444; font-size: 13px; margin-top: 6px; }
-.item .score { color: var(--accent); font-weight: 600; }
+.item .score { color: var(--accent-2); font-weight: 700; }
 .item .fb { margin-top: 8px; }
 .item .fb button {
   background: none;
@@ -105,4 +153,8 @@ button:hover { opacity: 0.9; }
   font-size: 12px;
   margin-right: 6px;
 }
-.item .fb button.active { border-color: var(--accent); color: var(--accent); }
+.item .fb button.active { border-color: var(--accent-2); color: var(--accent-2); }
+
+@media (max-width: 420px) {
+  h1 { font-size: 32px; }
+}
