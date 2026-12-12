@@ -1,9 +1,10 @@
-/* Single committed visual world: olive/army green editorial look, no dark-mode variant. */
+/* Single committed visual world: olive/army green editorial look with real photography, no dark-mode variant. */
 :root {
   --ink: #2a2e20;
   --muted: #5b6152;
   --border: #e3ddc9;
-  --card: rgba(250, 248, 243, 0.95);
+  --card: #fdfcf8;
+  --page-bg: #f1f1e8;
   --cream: #f3efe3;
   --accent: #c2713f;       /* terracotta: primary actions */
   --accent-dark: #a65c30;
@@ -21,18 +22,21 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   margin: 0;
-  padding: 0 16px 64px;
-  background-color: var(--green-deep);
-  background-image: url("/static/hero-bg.svg");
-  background-size: cover;
-  background-position: center top;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  padding: 0 0 48px;
+  background: var(--page-bg);
 }
 
-.wrap { max-width: 720px; margin: 0 auto; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 
-header { padding: 48px 0 20px; }
+.hero {
+  background-image: linear-gradient(135deg, rgba(36, 46, 26, 0.82), rgba(80, 94, 56, 0.6)),
+                     url("/static/images/campus-walk.jpg");
+  background-size: cover;
+  background-position: center 65%;
+  padding: 56px 16px;
+}
+
+.hero-inner { max-width: 720px; margin: 0 auto; }
 
 h1 {
   margin: 0;
@@ -53,15 +57,33 @@ h1 {
   max-width: 48ch;
 }
 
+.photo-footer {
+  margin-top: 32px;
+  padding: 18px 16px;
+  background-image: linear-gradient(135deg, rgba(36, 46, 26, 0.85), rgba(80, 94, 56, 0.7)),
+                     url("/static/images/desk-papers.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.photo-footer p {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 12px;
+  color: var(--cream);
+  opacity: 0.85;
+  text-align: center;
+}
+.photo-footer a { color: var(--cream); }
+
 .card {
   background: var(--card);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
-  margin-bottom: 24px;
-  box-shadow: 0 12px 32px rgba(30, 38, 20, 0.25);
+  margin: 24px 0;
+  box-shadow: 0 8px 20px rgba(30, 38, 20, 0.08);
 }
+.wrap .card:first-of-type { margin-top: 32px; }
 
 .card h2 {
   margin-top: 0;
